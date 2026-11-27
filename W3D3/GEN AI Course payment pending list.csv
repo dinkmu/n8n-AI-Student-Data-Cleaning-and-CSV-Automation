@@ -1,0 +1,18 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date,Email_Status,Phone_Status,Date_Status
+STU1002,Priya S,priya.s@yahoo.com,98765,Machine Learning,FALSE,Coimbatore,2025-05-06,Valid,Invalid,Valid
+STU1004,Anitha R,anitha@gmail.com,9000011111,Machine Learning,FALSE,Chennai,2025-04-05,Valid,Valid,Valid
+STU1007,Suresh T,suresht@gmail.com,7654321098,Python,FALSE,Trichy,2025-01-14,Valid,Valid,Valid
+STU1010,Nithya R,nithyar@yahoo.com,9765432109,Data Science,FALSE,Madurai,2025-04-25,Valid,Valid,Valid
+STU1013,Santhosh V,santhoshv@gmail.com,9900112233,Python,FALSE,Trichy,2025-01-26,Valid,Valid,Valid
+STU1016,Pooja N,poojan@gmail.com,9090909090,Python,FALSE,UNKNOWN,2025-02-16,Valid,Valid,Valid
+STU1019,Bala K,balak@gmail.com,7070707070,Machine Learning,FALSE,Salem,2025-06-12,Valid,Valid,Valid
+STU1022,Geetha,,9393939393,Data Science,FALSE,Coimbatore,2025-05-08,Invalid,Valid,Valid
+STU1025,Senthil K,senthilk@gmail.com,,Python,FALSE,Trichy,2025-05-15,Valid,Invalid,Valid
+STU1028,Usha D,ushad@gmail.com,8989898989,Machine Learning,FALSE,Madurai,2025-04-21,Valid,Valid,Valid
+STU1031,Arjun C,arjunc@gmail.com,7232323232,Python,FALSE,Trichy,2025-01-15,Valid,Valid,Valid
+STU1034,Mala S,malas@yahoo.com,8454545454,Machine Learning,FALSE,Chennai,2025-03-21,Valid,Valid,Valid
+STU1037,Venkat R,,8787878787,Python,FALSE,Trichy,2025-02-12,Invalid,Valid,Valid
+STU1040,Dharani S,dharanis@gmail.com,7909090909,Data Science,FALSE,UNKNOWN,2025-04-19,Valid,Valid,Valid
+STU1043,Balaji T,balajit@gmail.com,7232323232,Data Science,FALSE,Madurai,2025-03-17,Valid,Valid,Valid
+STU1046,Chitra R,chitrar@gmail.com,9454545454,Machine Learning,FALSE,Trichy,2025-03-15,Valid,Valid,Valid
+STU1049,Suresh B,sureshb@yahoo.com,,Python,FALSE,Madurai,2025-04-20,Valid,Invalid,Valid

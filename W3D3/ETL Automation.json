@@ -1,0 +1,455 @@
+{
+  "name": "ETL Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "File Upload",
+        "formDescription": "To upload student data",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "File Upload",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "6a1c9801-d998-44b9-9176-81c38907a026",
+      "name": "Submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        16,
+        16
+      ],
+      "webhookId": "7b1f8c3f-f873-45ab-884a-e80a13e53be9"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['File Upload'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "6c256918-8223-407e-bcaf-bd10e8199493"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "7babb1aa-041a-4f16-bdc9-27310c9ac5eb",
+                    "leftValue": "={{ $json['File Upload'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "empty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d447cfeb-876a-4c76-be36-86ef003a2a53",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "File_Upload",
+        "options": {}
+      },
+      "id": "ed30671a-b8fa-44bd-986c-47230aedc2d9",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nYou are an expert student enrollment data cleaning assistant.\n\nYour task is to clean, correct, standardize, and validate the following student enrollment record.\n\nINPUT DATA:\n{{ JSON.stringify($json) }}\n\nFOLLOW THESE RULES CAREFULLY:\n\n1. Student_ID:\n   - Keep the original Student_ID unchanged.\n   - Do not modify or remove it.\n   - If missing, return \"UNKNOWN\".\n\n2. Name:\n   - Convert the name into Title Case.\n   - Example: \"manoj k\" → \"Manoj K\".\n   - Remove unnecessary spaces.\n   - If missing or empty, return \"UNKNOWN\".\n\n3. Email:\n   - Convert email to lowercase.\n   - Remove unnecessary spaces.\n   - Correct missing @ symbols between username and common email providers.\n   - Correct missing domain suffixes by adding .com when appropriate.\n   - Recognize common email providers such as Gmail, Yahoo, Outlook, and Hotmail.\n   - Correct the following examples:\n\n     \"senthilgmail.com\" → \"senthil@gmail.com\"\n     \"senthilk@gmail\" → \"senthilk@gmail.com\"\n     \"manojyahoo.com\" → \"manoj@yahoo.com\"\n     \"prasanthoutlook\" → \"prasanth@outlook.com\"\n     \"user@hotmail\" → \"user@hotmail.com\"\n\n   - If the email is already valid, keep it unchanged.\n   - Do not modify valid domain extensions such as .co.in, .in, .org, or .net.\n   - If the email is missing a username or cannot be corrected confidently, return \"INVALID_EMAIL\".\n   - Validate the final email format before returning it.\n\n4. Phone:\n   - Keep only numeric digits.\n   - Remove spaces, hyphens, and special characters.\n   - Check the total number of digits.\n   - If the phone number contains 6 or more digits, consider it valid.\n   - If it contains fewer than 6 digits, return \"INVALID_PHONE\".\n   - If the phone number is missing, return \"INVALID_PHONE\".\n   - Return the phone number as a string.\n   - Preserve leading zeros.\n\n   Examples:\n   \"9876543210\" → \"9876543210\"\n   \"747474\" → \"747474\"\n   \"12345\" → \"INVALID_PHONE\"\n   \"MISSING\" → \"INVALID_PHONE\"\n\n5. Course:\n   - Standardize course names into ONLY these three categories:\n     \"Python\"\n     \"Machine Learning\"\n     \"Data Science\"\n\n   - Apply these corrections:\n     \"python\", \"PYTHON\" → \"Python\"\n     \"machine learning\", \"MACHINE LEARNING\" → \"Machine Learning\"\n     \"data science\", \"DATA SCIENCE\", \"DATA\" → \"Data Science\"\n\n   - Remove unnecessary spaces.\n   - If the course does not match any category, return \"UNKNOWN\".\n\n6. Fee_Paid:\n   - Convert the value into a Boolean.\n   - \"yes\", \"YES\", \"Yes\", \"true\", \"TRUE\", \"1\" → true\n   - \"no\", \"NO\", \"No\", \"false\", \"FALSE\", \"0\" → false\n   - If missing or unclear, return false.\n   - IMPORTANT: Return true or false, not \"true\" or \"false\" as strings.\n\n7. City:\n   - Convert the city name into Title Case.\n   - Remove unnecessary spaces.\n   - Examples:\n     \"CHENNAI\" → \"Chennai\"\n     \"madurai\" → \"Madurai\"\n     \"COIMBATORE\" → \"Coimbatore\"\n     \"TRICHY\" → \"Trichy\"\n   - If missing, empty, or UNKNOWN, return \"UNKNOWN\".\n\n8. Enrolled_Date:\n   - Convert all valid dates into YYYY-MM-DD format.\n   - The input date format is usually DD-MM-YYYY.\n   - Examples:\n     \"08-05-2025\" → \"2025-05-08\"\n     \"05-03-2025\" → \"2025-03-05\"\n     \"10-06-2025\" → \"2025-06-10\"\n   - If the date is already in YYYY-MM-DD format, keep it unchanged.\n   - Validate that the date actually exists.\n   - If missing or invalid, return \"UNKNOWN\".\n\nFINAL OUTPUT REQUIREMENTS:\n\n- Return ONLY one valid JSON object.\n- Include all eight original fields:\n  Student_ID, Name, Email, Phone, Course, Fee_Paid, City, Enrolled_Date.\n- Do not remove any fields.\n- Do not add extra fields.\n- Use double quotes for all JSON keys and string values.\n- Fee_Paid must be a Boolean (true or false).\n- Do not wrap the JSON in Markdown code blocks.\n- Do not provide explanations or comments.\n- Do not return multiple JSON objects.\n- Ensure the output is valid JSON that can be parsed using JSON.parse().\n\nRETURN ONLY THE CLEANED JSON OBJECT.\n",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "id": "ba10e027-282f-4139-8acb-5131970296cd",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "138a789b-e79b-47bd-b296-69689ada9c07",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        192
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "da6c5ac1-dc8c-4f9f-a6fc-59a34a248929",
+              "leftValue": "={{ $json.City }}",
+              "rightValue": "Chennai",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "1ab9b848-600a-4e07-9e73-f8b0e1bbaa2b",
+              "leftValue": "={{ $json.Email_Status }}",
+              "rightValue": "Valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "549e0684-50cc-4b8f-b21a-caa8ab7ee430",
+              "leftValue": "={{ $json.Phone_Status }}",
+              "rightValue": "Valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cfac1ca5-8e0b-4a05-b507-f8730dcadbb9",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1696,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "=data",
+        "options": {
+          "fileName": "Eligible Chennai People list.csv"
+        }
+      },
+      "id": "c68f968e-7e12-4161-a1d5-891eca308c99",
+      "name": "Convert to File2",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1936,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst cleanedItems = [];\n\nfor (const item of items) {\n  let data = item.json;\n\n  // Extract AI output if it is inside a text field\n  if (typeof data === \"string\") {\n    data = JSON.parse(data);\n  }\n\n  if (typeof data.output === \"string\") {\n    data = JSON.parse(data.output);\n  }\n\n  if (typeof data.text === \"string\") {\n    data = JSON.parse(data.text);\n  }\n\n  // Clean and validate fields\n  const student = {\n    Student_ID: String(data.Student_ID || \"\").trim(),\n    Name: String(data.Name || \"\").trim(),\n    Email: String(data.Email || \"\").trim().toLowerCase(),\n    Phone: String(data.Phone || \"\").replace(/\\D/g, \"\"),\n    Course: String(data.Course || \"\").trim(),\n    Fee_Paid: Boolean(data.Fee_Paid),\n    City: String(data.City || \"\").trim(),\n    Enrolled_Date: String(data.Enrolled_Date || \"\").trim()\n  };\n\n  // Email validation\n  const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\n  if (!emailRegex.test(student.Email)) {\n    student.Email = \"\";\n    student.Email_Status = \"Invalid\";\n  } else {\n    student.Email_Status = \"Valid\";\n  }\n\n  // Phone validation\n  student.Phone_Status =\n    /^[0-9]{10}$/.test(student.Phone) ? \"Valid\" : \"Invalid\";\n\n  // Date validation\n  const dateRegex = /^\\d{4}-\\d{2}-\\d{2}$/;\n  student.Date_Status =\n    dateRegex.test(student.Enrolled_Date) &&\n    !isNaN(Date.parse(student.Enrolled_Date))\n      ? \"Valid\"\n      : \"Invalid\";\n\n  cleanedItems.push({ json: student });\n}\n\nreturn cleanedItems;\n"
+      },
+      "id": "d32817b4-c001-488d-b9ab-49d5547151c8",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1232,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7cfceaa5-4da4-4679-9ed1-b07477c9e99d",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1024,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ff3d8000-6601-4b5a-a812-8d0f937e98a0",
+              "leftValue": "={{ $json.Fee_Paid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c21dafe2-9512-49b1-a77c-7322800344dc",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1456,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "GEN AI Course paid users list.csv"
+        }
+      },
+      "id": "d7500ed6-7309-451d-b3c1-7fc781a2ef28",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1712,
+        -256
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "GEN AI Course payment pending list.csv"
+        }
+      },
+      "id": "c07df702-2b3f-46b7-aee8-81c11c54b5f9",
+      "name": "Convert to File1",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1712,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ETL Automation\nBasic student data clean up.(https://docs.n8n.io/workflows/components/sticky-notes/)"
+      },
+      "id": "c476b930-614e-46ad-8f14-a2de6b21dae8",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        288
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Submission": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe9348d2-1077-4614-895a-c76d43a94c32",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "20957f6a9b01990b878cc45d9eb46080822eab0f7c753073de60f26dc4ae8437"
+  },
+  "nodeGroups": [],
+  "id": "Tp3sKfRXMrEChaJP",
+  "tags": []
+}

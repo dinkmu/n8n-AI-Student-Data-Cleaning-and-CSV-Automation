@@ -1,0 +1,34 @@
+﻿Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date,Email_Status,Phone_Status,Date_Status
+STU1001,Manoj K,manojk@gmail.com,9876543210,Python,TRUE,Chennai,2025-05-23,Valid,Valid,Valid
+STU1003,Ravi Kumar,ravikumar@gmail.com,9123456789,Python,TRUE,Madurai,2025-02-19,Valid,Valid,Valid
+STU1005,Karthik,karthik123@gmail.com,,Python,TRUE,UNKNOWN,2025-02-08,Valid,Invalid,Valid
+STU1006,Deepa M,deepam@gmail.com,8123456789,Data Science,TRUE,Salem,2025-03-09,Valid,Valid,Valid
+STU1008,Kavitha,kavitha99@gmail.com,9988776655,Machine Learning,TRUE,Chennai,2025-01-15,Valid,Valid,Valid
+STU1009,Rajesh Kk,rajeshkk@gmail.com,8877665544,Python,TRUE,Coimbatore,2025-05-15,Valid,Valid,Valid
+STU1011,Arun P,arunp@gmail.com,7788990011,Python,TRUE,Chennai,2025-06-17,Valid,Valid,Valid
+STU1012,Meena D,meenad@gmail.com,,Machine Learning,TRUE,Salem,2025-02-21,Valid,Invalid,Valid
+STU1014,Lakshmi,lakshmi@gmail.com,8811223344,Data Science,TRUE,Chennai,2025-03-07,Valid,Valid,Valid
+STU1015,Vijay S,vijays@yahoo.com,9922334455,Machine Learning,TRUE,Coimbatore,2025-04-24,Valid,Valid,Valid
+STU1017,Dinesh R,dinesh.r@gmail.com,8080808080,Data Science,TRUE,Madurai,2025-02-23,Valid,Valid,Valid
+STU1018,Saranya,saranya22@gmail.com,,Python,TRUE,Chennai,2025-02-11,Valid,Invalid,Valid
+STU1020,Revathi M,revathim@yahoo.com,9191919191,Machine Learning,TRUE,Trichy,2025-06-12,Valid,Valid,Valid
+STU1021,Muthu S,muthus@gmail.com,8282828282,Python,TRUE,Chennai,2025-02-24,Valid,Valid,Valid
+STU1023,Prasanth J,prasanthj@gmail.com,7474747474,Python,TRUE,Madurai,2025-03-05,Valid,Valid,Valid
+STU1024,Divya P,divyap@yahoo.com,8585858585,Machine Learning,TRUE,Chennai,2025-06-10,Valid,Valid,Valid
+STU1026,Janaki R,janakir@gmail.com,9696969696,Data Science,TRUE,Salem,2025-05-02,Valid,Valid,Valid
+STU1027,Ramesh M,rameshm@gmail.com,7878787878,Python,TRUE,Chennai,2025-03-01,Valid,Valid,Valid
+STU1029,Gopal V,gopalv@yahoo.com,9010101010,Python,TRUE,Coimbatore,2025-01-12,Valid,Valid,Valid
+STU1030,Thenmozhi,thenmozhi@gmail.com,8121212121,Machine Learning,TRUE,UNKNOWN,2025-04-13,Valid,Valid,Valid
+STU1032,Swetha L,swethal@gmail.com,,Data Science,TRUE,Chennai,2025-05-26,Valid,Invalid,Valid
+STU1033,Naveen B,naveenb@gmail.com,9343434343,Python,TRUE,Salem,2025-06-23,Valid,Valid,Valid
+STU1035,Karthi P,karthip@gmail.com,7565656565,Python,TRUE,Coimbatore,2025-02-14,Valid,Valid,Valid
+STU1036,Suganya T,suganyt@gmail.com,9676767676,Data Science,TRUE,Madurai,2025-04-10,Valid,Valid,Valid
+STU1038,Indira K,indirak@gmail.com,,Machine Learning,TRUE,Chennai,2025-06-01,Valid,Invalid,Valid
+STU1039,Mohan J,mohanj@yahoo.com,9898989898,Python,TRUE,Salem,2025-01-23,Valid,Valid,Valid
+STU1041,Kishore M,kishorem@gmail.com,8010101010,Machine Learning,TRUE,Chennai,2025-02-21,Valid,Valid,Valid
+STU1042,Padma V,padmav@gmail.com,9121212121,Python,TRUE,Coimbatore,2025-03-22,Valid,Valid,Valid
+STU1044,Rekha N,rekhan@yahoo.com,,Python,TRUE,Chennai,2025-02-05,Valid,Invalid,Valid
+STU1045,Selvam K,selvamk@gmail.com,8343434343,Machine Learning,TRUE,Salem,2025-02-28,Valid,Valid,Valid
+STU1047,Ganesh P,ganeshp@gmail.com,7565656565,Python,TRUE,Chennai,2025-06-27,Valid,Valid,Valid
+STU1048,Latha S,lathas@gmail.com,8676767676,Data Science,TRUE,Coimbatore,2025-04-04,Valid,Valid,Valid
+STU1050,Ammu K,ammuk@gmail.com,9787878787,Machine Learning,TRUE,Chennai,2025-02-13,Valid,Valid,Valid
